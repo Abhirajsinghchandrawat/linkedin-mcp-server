@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  linkedin-mcp-server:
+    build: .
+    container_name: linkedin-mcp-server
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+      - DISPLAY=:99
+    volumes:
+      # Mount config for customization
+      - ./config.json:/app/config.json:ro
+      # Mount logs directory
+      - ./logs:/app/logs
+      # Mount screenshots directory
+      - ./screenshots:/app/screenshots
+    ports:
+      - "8000:8000"
+    # For GUI applications, you might need X11 forwarding
+    # depends_on:
+    #   - xvfb
+    networks:
+      - linkedin-network
+
+  # Optional: Xvfb for headless GUI support
+  # xvfb:
+  #   image: ubuntu:20.04
+  #   container_name: xvfb
+  #   command: >
+  #     bash -c "
+  #     apt-get update && apt-get install -y xvfb &&
+  #     Xvfb :99 -screen 0 1920x1080x24 -ac +extension GLX +render -noreset
+  #     "
+  #   environment:
+  #     - DISPLAY=:99
+  #   networks:
+  #     - linkedin-network
+
+networks:
+  linkedin-network:
+    driver: bridge
+
+volumes:
+  logs:
+  screenshots: 

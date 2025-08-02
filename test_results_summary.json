@@ -1,0 +1,12 @@
+{
+  "login": false,
+  "search_people": false,
+  "get_profile_info": false,
+  "create_post": false,
+  "connect_with_person": false,
+  "send_message": false,
+  "like_post": false,
+  "comment_on_post": false,
+  "scrape_company_info": false,
+  "logout": false
+}

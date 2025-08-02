@@ -1,0 +1,53 @@
+{
+  "linkedin_automation": {
+    "browser_settings": {
+      "headless_default": false,
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36",
+      "window_size": "1920x1080",
+      "implicit_wait": 10,
+      "page_load_timeout": 30
+    },
+    "automation_settings": {
+      "delay_between_actions": 2,
+      "max_retries": 3,
+      "rate_limiting": {
+        "requests_per_minute": 20,
+        "delay_between_requests": 3
+      }
+    },
+    "linkedin_urls": {
+      "login": "https://www.linkedin.com/login",
+      "feed": "https://www.linkedin.com/feed/",
+      "search": "https://www.linkedin.com/search/results/people/",
+      "messaging": "https://www.linkedin.com/messaging/",
+      "logout": "https://www.linkedin.com/mypreferences/d/sign-out"
+    },
+    "selectors": {
+      "login": {
+        "email_field": "#username",
+        "password_field": "#password",
+        "submit_button": "button[type='submit']"
+      },
+      "search": {
+        "people_results": ".entity-result__item",
+        "name": ".entity-result__title-text",
+        "title": ".entity-result__primary-subtitle",
+        "company": ".entity-result__secondary-subtitle"
+      },
+      "profile": {
+        "connect_button": "button[aria-label*='Connect']",
+        "message_button": "button[aria-label*='Message']",
+        "name": "h1.text-heading-xlarge",
+        "headline": ".text-body-medium",
+        "location": ".text-body-small"
+      },
+      "post": {
+        "post_area": "div[data-placeholder*='Start a post']",
+        "content_field": "div[contenteditable='true']",
+        "post_button": "button[aria-label='Post']",
+        "like_button": "button[aria-label*='Like']",
+        "comment_button": "button[aria-label*='Comment']"
+      }
+    }
+  }
+} 
